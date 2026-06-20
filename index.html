@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Assessment Portal - Focus Simulation</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background glow elements for rich aesthetics -->
+    <div class="glow-bg">
+        <div class="glow-sphere sphere-1"></div>
+        <div class="glow-sphere sphere-2"></div>
+    </div>
+
+    <!-- 1. LOGIN SCREEN -->
+    <div id="login-container" class="card-container active">
+        <div class="card glass">
+            <div class="card-header">
+                <div class="badge">SECURE SIMULATOR</div>
+                <h1>Exam Session Portal</h1>
+                <p>Log in to begin the simulated environment testing.</p>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter any username" required autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="password">Session Password</label>
+                    <input type="password" id="password" placeholder="Enter any password" required autocomplete="off">
+                </div>
+                <button type="submit" class="btn btn-primary">Start Exam Session</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. DASHBOARD / EXAM INTERFACE -->
+    <div id="dashboard-container" class="card-container">
+        <div class="dashboard-grid">
+            <!-- Left Panel: Exam Content -->
+            <div class="card glass main-exam-card">
+                <div class="exam-header">
+                    <div>
+                        <div class="status-indicator active">
+                            <span class="pulse-dot"></span>
+                            <span>Secure Session Active</span>
+                        </div>
+                        <h2>Mock Final Examination</h2>
+                        <p class="subtitle">Attempting this simulation tracks your browser behavior in real time.</p>
+                    </div>
+                    <div class="session-timer" id="session-timer">00:00</div>
+                </div>
+
+                <div class="exam-body">
+                    <div class="info-alert">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-alert-triangle"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        <span>If you change tabs, minimize the window, click elsewhere, or open DevTools, the focus-loss detection will trigger.</span>
+                    </div>
+
+                    <div class="quiz-question">
+                        <h3>Question 1 of 3</h3>
+                        <p class="question-text">Which browser API is primarily used to detect when a user switches to another tab or minimizes the browser window?</p>
+                        <div class="options-list">
+                            <label class="option-card">
+                                <input type="radio" name="q1" value="a">
+                                <span class="custom-radio"></span>
+                                <span class="option-text">Window Orientation API</span>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="q1" value="b">
+                                <span class="custom-radio"></span>
+                                <span class="option-text">Page Visibility API (document.visibilityState)</span>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="q1" value="c">
+                                <span class="custom-radio"></span>
+                                <span class="option-text">Web Locks API</span>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="q1" value="d">
+                                <span class="custom-radio"></span>
+                                <span class="option-text">Notification API</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="exam-footer">
+                        <button class="btn btn-secondary" id="logout-btn">Terminate Session Safely</button>
+                        <button class="btn btn-primary" id="submit-btn">Submit Mock Answers</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Logs & Settings -->
+            <div class="sidebar-grid">
+                <!-- Settings Card -->
+                <div class="card glass settings-card">
+                    <h3>Simulation Settings</h3>
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span class="control-title">Strict Focus Mode</span>
+                            <span class="control-desc">Instantly locks the portal when focus is lost.</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="strict-mode-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span class="control-title">Log Window Blur Events</span>
+                            <span class="control-desc">Tracks clicks outside window or DevTools.</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="blur-mode-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Event Logger Card -->
+                <div class="card glass logger-card">
+                    <div class="logger-header">
+                        <h3>Session Activity Log</h3>
+                        <button class="btn-clear" id="clear-logs">Clear Logs</button>
+                    </div>
+                    <div class="logs-container" id="logs-container">
+                        <!-- Log entries will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. LOCK SCREEN / FOCUS OVERLAY -->
+    <div id="lock-screen" class="overlay">
+        <div class="lock-card glass">
+            <div class="lock-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-lock"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            <h1>Session Terminated</h1>
+            <p class="lock-reason">A focus loss event was detected (Page Visibility or Window Blur).</p>
+            <div class="violation-details">
+                <p><strong>Trigger Event:</strong> <span id="violation-trigger">Unknown</span></p>
+                <p><strong>Timestamp:</strong> <span id="violation-time">--:--:--</span></p>
+            </div>
+            <button class="btn btn-primary" id="unlock-btn">Return to Login</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
